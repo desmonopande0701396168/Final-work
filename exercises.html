@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Weekly Training Exercises | Physio-Center</title>
+
+<link rel="icon" href="logo.jpg" type="image/jpeg">
+
+<style>
+
+/* =====================================================
+   BASIC RESET
+===================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body {
+
+  font-family: Arial, sans-serif;
+
+  background: #0F172A;
+
+  color: white;
+
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header-section {
+
+  background: #111827;
+
+  padding: 20px;
+
+  border-bottom: 2px solid #14F1D9;
+
+}
+
+
+.header-container {
+
+  max-width: 1200px;
+
+  margin: auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+}
+
+
+.site-logo {
+
+  width: 85px;
+
+  height: 85px;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  border: 3px solid #14F1D9;
+
+}
+
+
+.header-title {
+
+  flex: 1;
+
+  text-align: center;
+
+  color: #14F1D9;
+
+  font-size: 30px;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.navbar {
+
+  background: #1E293B;
+
+  padding: 12px 20px;
+
+}
+
+
+.nav-links {
+
+  list-style: none;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+
+}
+
+
+.nav-links a {
+
+  display: inline-block;
+
+  padding: 10px 16px;
+
+  color: white;
+
+  text-decoration: none;
+
+  background: #334155;
+
+  border-radius: 10px;
+
+  font-weight: bold;
+
+  transition: 0.3s ease;
+
+}
+
+
+.nav-links a:hover {
+
+  background: #14F1D9;
+
+  color: #0F172A;
+
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+main {
+
+  max-width: 1100px;
+
+  margin: auto;
+
+  padding: 40px 20px;
+
+}
+
+
+.main-title {
+
+  text-align: center;
+
+  color: #14F1D9;
+
+  font-size: 32px;
+
+  margin-bottom: 10px;
+
+}
+
+
+.intro {
+
+  text-align: center;
+
+  color: #CBD5E1;
+
+  max-width: 800px;
+
+  margin: 0 auto 35px;
+
+  line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form-container {
+
+  max-width: 700px;
+
+  margin: auto;
+
+  background: #1E293B;
+
+  padding: 30px;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.3);
+
+}
+
+
+.form-group {
+
+  margin-bottom: 20px;
+
+}
+
+
+.form-group label {
+
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-weight: bold;
+
+  color: #14F1D9;
+
+}
+
+
+.form-group input,
+.form-group select {
+
+  width: 100%;
+
+  padding: 13px;
+
+  border: 2px solid #334155;
+
+  border-radius: 10px;
+
+  background: #0F172A;
+
+  color: white;
+
+  font-size: 16px;
+
+  outline: none;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+
+  border-color: #14F1D9;
+
+}
+
+
+.generate-btn {
+
+  width: 100%;
+
+  border: none;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  background: #14F1D9;
+
+  color: #0F172A;
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+
+}
+
+
+.generate-btn:hover {
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 20px rgba(20,241,217,0.35);
+
+}
+
+
+/* =====================================================
+   PLAN
+===================================================== */
+
+#plan {
+
+  display: none;
+
+  margin-top: 45px;
+
+}
+
+
+.plan-header {
+
+  background: #1E293B;
+
+  border-left: 5px solid #14F1D9;
+
+  padding: 25px;
+
+  border-radius: 12px;
+
+  margin-bottom: 25px;
+
+}
+
+
+.plan-header h2 {
+
+  color: #14F1D9;
+
+  margin-bottom: 12px;
+
+}
+
+
+.plan-header p {
+
+  color: #CBD5E1;
+
+  margin: 5px 0;
+
+}
+
+
+/* =====================================================
+   WEEKLY GRID
+===================================================== */
+
+.week-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 20px;
+
+}
+
+
+.day-card {
+
+  background: #1E293B;
+
+  border-radius: 15px;
+
+  padding: 22px;
+
+  border-top: 4px solid #14F1D9;
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.25);
+
+}
+
+
+.day-card h3 {
+
+  color: #14F1D9;
+
+  font-size: 21px;
+
+  margin-bottom: 15px;
+
+}
+
+
+.day-card ul {
+
+  padding-left: 20px;
+
+}
+
+
+.day-card li {
+
+  margin-bottom: 10px;
+
+  color: #CBD5E1;
+
+  line-height: 1.5;
+
+}
+
+
+/* =====================================================
+   SAFETY MESSAGE
+===================================================== */
+
+.safety {
+
+  margin-top: 25px;
+
+  padding: 20px;
+
+  background: #334155;
+
+  border-radius: 12px;
+
+  color: #E2E8F0;
+
+  line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+.back-btn {
+
+  display: inline-block;
+
+  margin-top: 25px;
+
+  padding: 12px 20px;
+
+  background: #334155;
+
+  color: white;
+
+  text-decoration: none;
+
+  border-radius: 10px;
+
+  font-weight: bold;
+
+}
+
+
+.back-btn:hover {
+
+  background: #14F1D9;
+
+  color: #0F172A;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+  text-align: center;
+
+  padding: 25px;
+
+  margin-top: 50px;
+
+  background: #111827;
+
+  color: #CBD5E1;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+  .header-container {
+
+    flex-direction: column;
+
+    gap: 12px;
+
+  }
+
+
+  .header-title {
+
+    font-size: 24px;
+
+  }
+
+
+  .site-logo {
+
+    width: 70px;
+
+    height: 70px;
+
+  }
+
+
+  .nav-links {
+
+    justify-content: flex-start;
+
+    overflow-x: auto;
+
+    flex-wrap: nowrap;
+
+  }
+
+
+  .nav-links a {
+
+    white-space: nowrap;
+
+    font-size: 13px;
+
+  }
+
+
+  main {
+
+    padding: 25px 12px;
+
+  }
+
+
+  .main-title {
+
+    font-size: 27px;
+
+  }
+
+
+  .form-container {
+
+    padding: 22px;
+
+  }
+
+
+  .week-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header-section">
+
+  <div class="header-container">
+
+    <img
+      src="logo.jpg"
+      alt="Physio-Center Logo"
+      class="site-logo"
+    >
+
+    <h1 class="header-title">
+      Weekly Training Exercises
+    </h1>
+
+  </div>
+
+</header>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<div class="navbar">
+
+  <ul class="nav-links">
+
+    <li>
+      <a href="index.html">
+        Home
+      </a>
+    </li>
+
+    <li>
+      <a href="about.html">
+        About Us
+      </a>
+    </li>
+
+    <li>
+      <a href="services main page.html">
+        Services
+      </a>
+    </li>
+
+    <li>
+      <a href="contact.html">
+        Contact Us
+      </a>
+    </li>
+
+  </ul>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main>
+
+  <h2 class="main-title">
+    Personalized Weekly Exercise Planner
+  </h2>
+
+
+  <p class="intro">
+
+    Enter your details below and select your sport
+    and injury. The system will create a seven-day
+    exercise plan specifically for the selected sport
+    and injury.
+
+  </p>
+
+
+  <!-- =================================================
+       CLIENT FORM
+  ================================================== -->
+
+  <div class="form-container">
+
+    <div class="form-group">
+
+      <label for="clientName">
+        Full Name
+      </label>
+
+      <input
+        type="text"
+        id="clientName"
+        placeholder="Enter your name"
+        required
+      >
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label for="clientAge">
+        Age
+      </label>
+
+      <input
+        type="number"
+        id="clientAge"
+        min="5"
+        max="100"
+        placeholder="Enter your age"
+        required
+      >
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label for="sport">
+        Select Sport
+      </label>
+
+      <select id="sport">
+
+        <option value="">
+          -- Select Sport --
+        </option>
+
+        <option value="football">
+          Football
+        </option>
+
+        <option value="rugby">
+          Rugby
+        </option>
+
+        <option value="tennis">
+          Tennis
+        </option>
+
+        <option value="swimming">
+          Swimming
+        </option>
+
+        <option value="handball">
+          Handball
+        </option>
+
+        <option value="volleyball">
+          Volleyball
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label for="injury">
+        Select Injury
+      </label>
+
+      <select id="injury">
+
+        <option value="">
+          -- Select Injury --
+        </option>
+
+        <option value="sprain">
+          Sprain
+        </option>
+
+        <option value="strain">
+          Strain
+        </option>
+
+        <option value="dislocation">
+          Dislocation
+        </option>
+
+        <option value="fracture">
+          Fracture
+        </option>
+
+        <option value="muscle-pain">
+          Muscle Pain
+        </option>
+
+        <option value="joint-pain">
+          Joint Pain
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <button
+      class="generate-btn"
+      onclick="generatePlan()"
+    >
+      Generate My Weekly Exercise Plan
+    </button>
+
+  </div>
+
+
+  <!-- =================================================
+       GENERATED PLAN
+  ================================================== -->
+
+  <section id="plan">
+
+    <div class="plan-header">
+
+      <h2>
+        Your Weekly Exercise Plan
+      </h2>
+
+      <p>
+        <strong>Name:</strong>
+        <span id="displayName"></span>
+      </p>
+
+      <p>
+        <strong>Age:</strong>
+        <span id="displayAge"></span>
+      </p>
+
+      <p>
+        <strong>Sport:</strong>
+        <span id="displaySport"></span>
+      </p>
+
+      <p>
+        <strong>Injury:</strong>
+        <span id="displayInjury"></span>
+      </p>
+
+    </div>
+
+
+    <div
+      class="week-grid"
+      id="weekGrid"
+    >
+    </div>
+
+
+    <div class="safety">
+
+      <strong>Important:</strong>
+
+      This exercise planner is intended for general
+      educational and fitness guidance. Exercises
+      should be performed within comfortable limits.
+      If pain increases, stop the exercise and seek
+      assessment from a qualified physiotherapist or
+      healthcare professional. Do not use exercise
+      as a substitute for professional diagnosis or
+      treatment.
+
+    </div>
+
+
+    <a
+      href="services main page.html"
+      class="back-btn"
+    >
+      ← Back to Services
+    </a>
+
+  </section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+  <p>
+    &copy; 2026 Physiotherapy & Sports Injury Center.
+    All rights reserved.
+  </p>
+
+</footer>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   EXERCISE DATABASE
+===================================================== */
+
+const exercisePlans = {
+
+
+/* =====================================================
+   FOOTBALL
+===================================================== */
+
+football: {
+
+  sprain: {
+
+    Monday: [
+      "Gentle ankle range-of-motion movements — 2 sets of 10",
+      "Seated calf raises — 2 sets of 12",
+      "Gentle balance practice near support — 3 × 20 seconds"
+    ],
+
+    Tuesday: [
+      "Easy walking on a comfortable surface — 10 minutes",
+      "Ankle circles — 2 sets of 10 each direction",
+      "Supported single-leg balance — 3 × 20 seconds"
+    ],
+
+    Wednesday: [
+      "Rest and gentle mobility",
+      "Calf stretching — 3 × 20 seconds",
+      "Toe raises — 2 sets of 12"
+    ],
+
+    Thursday: [
+      "Mini squats — 2 sets of 10",
+      "Calf raises — 2 sets of 12",
+      "Balance practice — 3 × 30 seconds"
+    ],
+
+    Friday: [
+      "Brisk walking if comfortable — 10–15 minutes",
+      "Ankle mobility — 2 sets of 10",
+      "Gentle side-to-side weight shifting — 2 sets of 10"
+    ],
+
+    Saturday: [
+      "Low-impact cycling or walking — 15 minutes",
+      "Calf stretching — 3 × 20 seconds",
+      "Balance practice — 3 × 30 seconds"
+    ],
+
+    Sunday: [
+      "Recovery day",
+      "Gentle ankle movements",
+      "Light stretching"
+    ]
+
+  },
+
+
+  strain: {
+
+    Monday: [
+      "Gentle hamstring mobility — 2 sets of 10",
+      "Glute bridges — 2 sets of 10",
+      "Easy walking — 10 minutes"
+    ],
+
+    Tuesday: [
+      "Gentle leg swings — 2 sets of 10",
+      "Bodyweight bridges — 2 sets of 12",
+      "Light stretching"
+    ],
+
+    Wednesday: [
+      "Recovery walking — 10 minutes",
+      "Gentle hamstring stretch — 3 × 20 seconds",
+      "Core bracing — 2 sets of 10"
+    ],
+
+    Thursday: [
+      "Glute bridges — 3 sets of 10",
+      "Mini squats — 2 sets of 10",
+      "Gentle mobility"
+    ],
+
+    Friday: [
+      "Easy cycling — 10 minutes",
+      "Leg mobility — 2 sets of 10",
+      "Gentle stretching"
+    ],
+
+    Saturday: [
+      "Controlled walking — 15 minutes",
+      "Bridges — 2 sets of 12",
+      "Light mobility"
+    ],
+
+    Sunday: [
+      "Recovery day",
+      "Gentle stretching",
+      "Relaxed walking if comfortable"
+    ]
+
+  },
+
+  "muscle-pain": {
+
+    Monday: [
+      "Gentle walking — 10 minutes",
+      "Bodyweight squats — 2 sets of 8",
+      "Gentle leg mobility"
+    ],
+
+    Tuesday: [
+      "Glute bridges — 2 sets of 10",
+      "Calf raises — 2 sets of 12",
+      "Gentle stretching"
+    ],
+
+    Wednesday: [
+      "Recovery walk — 10 minutes",
+      "Hip mobility — 2 sets of 10",
+      "Light stretching"
+    ],
+
+    Thursday: [
+      "Mini squats — 2 sets of 10",
+      "Bridges — 2 sets of 10",
+      "Gentle mobility"
+    ],
+
+    Friday: [
+      "Easy cycling or walking — 15 minutes",
+      "Calf raises — 2 sets of 12",
+      "Stretching"
+    ],
+
+    Saturday: [
+      "Light walking — 15 minutes",
+      "Mobility exercises",
+      "Gentle stretching"
+    ],
+
+    Sunday: [
+      "Recovery day",
+      "Relaxation and light mobility"
+    ]
+
+  }
+
+},
+
+
+/* =====================================================
+   RUGBY
+===================================================== */
+
+rugby: {
+
+  sprain: {
+
+    Monday: [
+      "Gentle joint mobility — 2 sets of 10",
+      "Supported balance — 3 × 20 seconds",
+      "Gentle calf raises — 2 sets of 10"
+    ],
+
+    Tuesday: [
+      "Walking — 10 minutes",
+      "Joint circles — 2 sets of 10",
+      "Balance practice — 3 × 20 seconds"
+    ],
+
+    Wednesday: [
+      "Recovery day",
+      "Gentle stretching",
+      "Light mobility"
+    ],
+
+    Thursday: [
+      "Mini squats — 2 sets of 10",
+      "Calf raises — 2 sets of 12",
+      "Supported balance"
+    ],
+
+    Friday: [
+      "Walking — 15 minutes",
+      "Weight shifting — 2 sets of 10",
+      "Mobility exercises"
+    ],
+
+    Saturday: [
+      "Low-impact cycling — 15 minutes",
+      "Gentle stretching",
+      "Balance practice"
+    ],
+
+    Sunday: [
+      "Rest and recovery",
+      "Gentle mobility"
+    ]
+
+  },
+
+  strain: {
+
+    Monday: [
+      "Gentle mobility — 2 sets of 10",
+      "Glute bridges — 2 sets of 10",
+      "Easy walking"
+    ],
+
+    Tuesday: [
+      "Leg mobility — 2 sets of 10",
+      "Bridges — 2 sets of 12",
+      "Gentle stretching"
+    ],
+
+    Wednesday: [
+      "Recovery walking",
+      "Core bracing — 2 sets of 10",
+      "Gentle stretching"
+    ],
+
+    Thursday: [
+      "Mini squats — 2 sets of 10",
+      "Bridges — 3 sets of 10",
+      "Mobility"
+    ],
+
+    Friday: [
+      "Easy cycling — 10 minutes",
+      "Hip mobility",
+      "Light stretching"
+    ],
+
+    Saturday: [
+      "Walking — 15 minutes",
+      "Controlled strengthening",
+      "Mobility"
+    ],
+
+    Sunday: [
+      "Recovery day",
+      "Gentle stretching"
+    ]
+
+  }
+
+},
+
+
+/* =====================================================
+   TENNIS
+===================================================== */
+
+tennis: {
+
+  sprain: {
+
+    Monday: [
+      "Gentle wrist or ankle mobility — 2 sets of 10",
+      "Light range-of-motion exercises",
+      "Supported balance — 3 × 20 seconds"
+    ],
+
+    Tuesday: [
+      "Easy walking — 10 minutes",
+      "Joint circles — 2 sets of 10",
+      "Gentle stretching"
+    ],
+
+    Wednesday: [
+      "Recovery day",
+      "Light mobility",
+      "Gentle stretching"
+    ],
+
+    Thursday: [
+      "Controlled strengthening — 2 sets of 10",
+      "Balance exercises",
+      "Mobility exercises"
+    ],
+
+    Friday: [
+      "Walking — 15 minutes",
+      "Gentle joint mobility",
+      "Stretching"
+    ],
+
+    Saturday: [
+      "Low-impact cardio — 15 minutes",
+      "Balance practice",
+      "Gentle stretching"
+    ],
+
+    Sunday: [
+      "Rest",
+      "Light mobility"
+    ]
+
+  },
+
+  strain: {
+
+    Monday: [
+      "Gentle shoulder mobility — 2 sets of 10",
+      "Light resistance exercise — 2 sets of 8",
+      "Gentle stretching"
+    ],
+
+    Tuesday: [
+      "Arm circles — 2 sets of 10",
+      "Scapular squeezes — 2 sets of 10",
+      "Walking — 10 minutes"
+    ],
+
+    Wednesday: [
+      "Recovery day",
+      "Gentle mobility",
+      "Stretching"
+    ],
+
+    Thursday: [
+      "Light resistance exercise — 2 sets of 10",
+      "Scapular control exercises",
+      "Gentle stretching"
+    ],
+
+    Friday: [
+      "Walking — 15 minutes",
+      "Shoulder mobility",
+      "Light stretching"
+    ],
+
+    Saturday: [
+      "Easy cycling or walking",
+      "Gentle strengthening",
+      "Mobility"
+    ],
+
+    Sunday: [
+      "Recovery day",
+      "Gentle stretching"
+    ]
+
+  }
+
+},
+
+
+/* =====================================================
+   SWIMMING
+===================================================== */
+
+swimming: {
+
+  sprain: {
+
+    Monday: [
+      "Gentle joint mobility — 2 sets of 10",
+      "Supported balance — 3 × 20 seconds",
+      "Easy walking — 10 minutes"
+    ],
+
+    Tuesday: [
+      "Gentle range-of-motion exercises",
+      "Calf raises — 2 sets of 10",
+      "Light stretching"
+    ],
+
+    Wednesday: [
+      "Recovery day",
+      "Gentle mobility",
+      "Relaxed walking"
+    ],
+
+    Thursday: [
+      "Mini squats — 2 sets of 10",
+      "Balance practice",
+      "Joint mobility"
+    ],
+
+    Friday: [
+      "Easy walking — 15 minutes",
+      "Gentle stretching",
+      "Balance work"
+    ],
+
+    Saturday: [
+      "Low-impact cardio",
+      "Mobility exercises",
+      "Light stretching"
+    ],
+
+    Sunday: [
+      "Rest",
+      "Gentle mobility"
+    ]
+
+  },
+
+  strain: {
+
+    Monday: [
+      "Gentle shoulder mobility — 2 sets of 10",
+      "Scapular squeezes — 2 sets of 10",
+      "Gentle stretching"
+    ],
+
+    Tuesday: [
+      "Arm circles — 2 sets of 10",
+      "Light resistance exercise",
+      "Easy walking"
+    ],
+
+    Wednesday: [
+      "Recovery day",
+      "Gentle mobility",
+      "Stretching"
+    ],
+
+    Thursday: [
+      "Scapular control — 2 sets of 10",
+      "Light strengthening",
+      "Shoulder mobility"
+    ],
+
+    Friday: [
+      "Walking — 15 minutes",
+      "Gentle arm mobility",
+      "Stretching"
+    ],
+
+    Saturday: [
+      "Low-impact cardio",
+      "Light strengthening",
+      "Mobility"
+    ],
+
+    Sunday: [
+      "Recovery day",
+      "Gentle stretching"
+    ]
+
+  }
+
+},
+
+
+/* =====================================================
+   HANDBALL
+===================================================== */
+
+handball: {
+
+  sprain: {
+
+    Monday: [
+      "Gentle joint mobility — 2 sets of 10",
+      "Supported balance — 3 × 20 seconds",
+      "Gentle calf raises"
+    ],
+
+    Tuesday: [
+      "Walking — 10 minutes",
+      "Joint mobility",
+      "Gentle stretching"
+    ],
+
+    Wednesday: [
+      "Recovery day",
+      "Light mobility",
+      "Gentle stretching"
+    ],
+
+    Thursday: [
+      "Mini squats — 2 sets of 10",
+      "Balance exercises",
+      "Calf raises"
+    ],
+
+    Friday: [
+      "Walking — 15 minutes",
+      "Weight shifting",
+      "Mobility exercises"
+    ],
+
+    Saturday: [
+      "Low-impact cardio",
+      "Balance practice",
+      "Stretching"
+    ],
+
+    Sunday: [
+      "Rest and recovery",
+      "Gentle mobility"
+    ]
+
+  },
+
+  strain: {
+
+    Monday: [
+      "Gentle arm mobility — 2 sets of 10",
+      "Scapular squeezes — 2 sets of 10",
+      "Gentle stretching"
+    ],
+
+    Tuesday: [
+      "Arm circles",
+      "Light resistance exercise",
+      "Walking — 10 minutes"
+    ],
+
+    Wednesday: [
+      "Recovery day",
+      "Gentle mobility",
+      "Stretching"
+    ],
+
+    Thursday: [
+      "Light strengthening — 2 sets of 10",
+      "Shoulder mobility",
+      "Scapular control"
+    ],
+
+    Friday: [
+      "Easy walking",
+      "Gentle arm exercises",
+      "Stretching"
+    ],
+
+    Saturday: [
+      "Low-impact cardio",
+      "Light strengthening",
+      "Mobility"
+    ],
+
+    Sunday: [
+      "Rest",
+      "Gentle stretching"
+    ]
+
+  }
+
+},
+
+
+/* =====================================================
+   VOLLEYBALL
+===================================================== */
+
+volleyball: {
+
+  sprain: {
+
+    Monday: [
+      "Gentle ankle mobility — 2 sets of 10",
+      "Supported balance — 3 × 20 seconds",
+      "Calf raises — 2 sets of 10"
+    ],
+
+    Tuesday: [
+      "Easy walking — 10 minutes",
+      "Ankle circles",
+      "Gentle stretching"
+    ],
+
+    Wednesday: [
+      "Recovery day",
+      "Light mobility",
+      "Stretching"
+    ],
+
+    Thursday: [
+      "Mini squats — 2 sets of 10",
+      "Balance exercises",
+      "Calf raises"
+    ],
+
+    Friday: [
+      "Walking — 15 minutes",
+      "Weight shifting",
+      "Gentle mobility"
+    ],
+
+    Saturday: [
+      "Low-impact cardio",
+      "Balance exercises",
+      "Stretching"
+    ],
+
+    Sunday: [
+      "Rest",
+      "Gentle mobility"
+    ]
+
+  },
+
+  strain: {
+
+    Monday: [
+      "Gentle shoulder mobility",
+      "Scapular squeezes — 2 sets of 10",
+      "Gentle stretching"
+    ],
+
+    Tuesday: [
+      "Arm circles — 2 sets of 10",
+      "Light resistance exercise",
+      "Easy walking"
+    ],
+
+    Wednesday: [
+      "Recovery day",
+      "Gentle mobility",
+      "Stretching"
+    ],
+
+    Thursday: [
+      "Light strengthening — 2 sets of 10",
+      "Shoulder mobility",
+      "Scapular control"
+    ],
+
+    Friday: [
+      "Walking — 15 minutes",
+      "Gentle arm mobility",
+      "Stretching"
+    ],
+
+    Saturday: [
+      "Low-impact cardio",
+      "Light strengthening",
+      "Mobility"
+    ],
+
+    Sunday: [
+      "Recovery day",
+      "Gentle stretching"
+    ]
+
+  }
+
+}
+
+};
+
+
+/* =====================================================
+   GENERATE PLAN
+===================================================== */
+
+function generatePlan() {
+
+  const name =
+    document.getElementById("clientName").value.trim();
+
+  const age =
+    document.getElementById("clientAge").value;
+
+  const sport =
+    document.getElementById("sport").value;
+
+  const injury =
+    document.getElementById("injury").value;
+
+
+  if (!name || !age || !sport || !injury) {
+
+    alert(
+      "Please enter your name, age, sport and injury before generating your plan."
+    );
+
+    return;
+
+  }
+
+
+  const selectedSport =
+    exercisePlans[sport];
+
+
+  if (!selectedSport) {
+
+    alert(
+      "There is currently no exercise plan available for this sport."
+    );
+
+    return;
+
+  }
+
+
+  let plan = selectedSport[injury];
+
+
+  /*
+     If a specific injury does not have its own
+     plan, use a general safe mobility plan.
+  */
+
+  if (!plan) {
+
+    plan = createGeneralPlan(sport);
+
+  }
+
+
+  document.getElementById("displayName").textContent =
+    name;
+
+  document.getElementById("displayAge").textContent =
+    age;
+
+  document.getElementById("displaySport").textContent =
+    formatText(sport);
+
+  document.getElementById("displayInjury").textContent =
+    formatText(injury);
+
+
+  const weekGrid =
+    document.getElementById("weekGrid");
+
+
+  weekGrid.innerHTML = "";
+
+
+  const days = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ];
+
+
+  days.forEach(function(day) {
+
+    const dayCard =
+      document.createElement("div");
+
+    dayCard.className =
+      "day-card";
+
+
+    let exercises =
+      plan[day];
+
+
+    let listHTML =
+      "<ul>";
+
+
+    exercises.forEach(function(exercise) {
+
+      listHTML +=
+        "<li>" +
+        exercise +
+        "</li>";
+
+    });
+
+
+    listHTML += "</ul>";
+
+
+    dayCard.innerHTML =
+
+      "<h3>" +
+      day +
+      "</h3>" +
+
+      listHTML;
+
+
+    weekGrid.appendChild(dayCard);
+
+  });
+
+
+  document.getElementById("plan").style.display =
+    "block";
+
+
+  document.getElementById("plan").scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
+
+
+/* =====================================================
+   GENERAL PLAN
+===================================================== */
+
+function createGeneralPlan(sport) {
+
+  return {
+
+    Monday: [
+      "Gentle mobility exercises — 2 sets of 10",
+      "Easy walking — 10 minutes",
+      "Gentle stretching"
+    ],
+
+    Tuesday: [
+      "Light strengthening — 2 sets of 10",
+      "Mobility exercises",
+      "Easy walking"
+    ],
+
+    Wednesday: [
+      "Recovery day",
+      "Gentle mobility",
+      "Light stretching"
+    ],
+
+    Thursday: [
+      "Controlled strengthening — 2 sets of 10",
+      "Balance or coordination work",
+      "Gentle stretching"
+    ],
+
+    Friday: [
+      "Low-impact cardio — 10–15 minutes",
+      "Mobility exercises",
+      "Gentle stretching"
+    ],
+
+    Saturday: [
+      "Light sport-specific movement",
+      "Gentle strengthening",
+      "Mobility exercises"
+    ],
+
+    Sunday: [
+      "Rest and recovery",
+      "Gentle stretching"
+    ]
+
+  };
+
+}
+
+
+/* =====================================================
+   FORMAT TEXT
+===================================================== */
+
+function formatText(text) {
+
+  return text
+    .replace("-", " ")
+    .replace(/\b\w/g, function(letter) {
+      return letter.toUpperCase();
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

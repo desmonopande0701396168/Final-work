@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Football Injury Info | Injury Assistant</title>
+
+  <style>
+
+    /* =========================
+       BASIC PAGE
+    ========================= */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #0F172A;
+      color: white;
+
+      transition:
+        background 0.5s ease,
+        color 0.5s ease;
+
+      overflow-x: hidden;
+    }
+
+
+    /* =========================
+       HEALTH MODE BACKGROUND
+    ========================= */
+
+    .health-background {
+
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 100%;
+
+      pointer-events: none;
+
+      overflow: hidden;
+
+      z-index: -1;
+
+      display: none;
+    }
+
+
+    .health-icon {
+
+      position: absolute;
+
+      top: -80px;
+
+      font-size: 30px;
+
+      opacity: 0.25;
+
+      animation: fallingHealth linear infinite;
+    }
+
+
+    .health-icon:nth-child(1) {
+      left: 5%;
+      animation-duration: 10s;
+      animation-delay: 0s;
+    }
+
+    .health-icon:nth-child(2) {
+      left: 15%;
+      animation-duration: 13s;
+      animation-delay: 2s;
+    }
+
+    .health-icon:nth-child(3) {
+      left: 25%;
+      animation-duration: 11s;
+      animation-delay: 4s;
+    }
+
+    .health-icon:nth-child(4) {
+      left: 35%;
+      animation-duration: 15s;
+      animation-delay: 1s;
+    }
+
+    .health-icon:nth-child(5) {
+      left: 45%;
+      animation-duration: 12s;
+      animation-delay: 3s;
+    }
+
+    .health-icon:nth-child(6) {
+      left: 55%;
+      animation-duration: 14s;
+      animation-delay: 5s;
+    }
+
+    .health-icon:nth-child(7) {
+      left: 65%;
+      animation-duration: 10s;
+      animation-delay: 2s;
+    }
+
+    .health-icon:nth-child(8) {
+      left: 75%;
+      animation-duration: 13s;
+      animation-delay: 4s;
+    }
+
+    .health-icon:nth-child(9) {
+      left: 85%;
+      animation-duration: 11s;
+      animation-delay: 1s;
+    }
+
+    .health-icon:nth-child(10) {
+      left: 95%;
+      animation-duration: 14s;
+      animation-delay: 3s;
+    }
+
+
+    @keyframes fallingHealth {
+
+      0% {
+        transform:
+          translateY(-100px)
+          rotate(0deg);
+
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.25;
+      }
+
+      50% {
+        transform:
+          translateY(50vh)
+          translateX(40px)
+          rotate(180deg);
+      }
+
+      100% {
+        transform:
+          translateY(110vh)
+          translateX(-40px)
+          rotate(360deg);
+
+        opacity: 0;
+      }
+
+    }
+
+
+    /* =========================
+       MODE SELECTOR
+    ========================= */
+
+    .mode-container {
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      margin-bottom: 25px;
+
+      padding: 15px;
+
+      background: #111827;
+
+      border-radius: 14px;
+
+      box-shadow:
+        0 4px 15px rgba(0,0,0,0.25);
+
+      transition:
+        background 0.5s ease;
+    }
+
+
+    .mode-title {
+
+      width: 100%;
+
+      text-align: center;
+
+      font-weight: bold;
+
+      color: #CBD5E1;
+
+      margin-bottom: 5px;
+    }
+
+
+    .mode-button {
+
+      border: none;
+
+      padding: 10px 18px;
+
+      border-radius: 12px;
+
+      font-weight: bold;
+
+      cursor: pointer;
+
+      transition: 0.3s ease;
+
+      font-size: 14px;
+    }
+
+
+    .mode-button:hover {
+
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 5px 12px rgba(0,0,0,0.25);
+    }
+
+
+    .dark-btn {
+
+      background: #0F172A;
+
+      color: white;
+
+      border: 1px solid #475569;
+    }
+
+
+    .light-btn {
+
+      background: #FFFFFF;
+
+      color: #222;
+
+      border: 1px solid #ccc;
+    }
+
+
+    .red-btn {
+
+      background: #DC2626;
+
+      color: white;
+    }
+
+
+    .green-btn {
+
+      background: #16A34A;
+
+      color: white;
+    }
+
+
+    .health-btn {
+
+      background: #0EA5E9;
+
+      color: white;
+    }
+
+
+    /* =========================
+       SPORTS NAVIGATION BAR
+    ========================= */
+
+    .sports-nav {
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 12px;
+
+      margin-bottom: 35px;
+
+      padding: 12px;
+
+      background: #111827;
+
+      border-radius: 14px;
+
+      box-shadow:
+        0 4px 15px rgba(0,0,0,0.25);
+
+      overflow-x: auto;
+
+      transition:
+        background 0.5s ease;
+    }
+
+
+    .sports-nav a {
+
+      display: inline-block;
+
+      padding: 10px 18px;
+
+      background: #1E293B;
+
+      color: white;
+
+      text-decoration: none;
+
+      border-radius: 14px;
+
+      font-size: 14px;
+
+      font-weight: bold;
+
+      white-space: nowrap;
+
+      transition: 0.3s ease;
+    }
+
+
+    .sports-nav a:hover {
+
+      background: #14F1D9;
+
+      color: #0F172A;
+
+      transform: translateY(-2px);
+    }
+
+
+    .sports-nav a.active {
+
+      background: #14F1D9;
+
+      color: #0F172A;
+    }
+
+
+    /* =========================
+       PAGE TITLE
+    ========================= */
+
+    h1 {
+
+      text-align: center;
+
+      margin-bottom: 25px;
+
+      color: #14F1D9;
+    }
+
+
+    /* =========================
+       INJURY CARDS CONTAINER
+    ========================= */
+
+    .injury-cards {
+
+      display: flex;
+
+      flex-wrap: nowrap;
+
+      justify-content: center;
+
+      gap: 18px;
+
+      margin-top: 20px;
+
+      overflow-x: auto;
+
+      padding: 10px 5px 20px;
+    }
+
+
+    /* =========================
+       SMALLER INJURY CARD
+    ========================= */
+
+    .injury-card {
+
+      background-color: #1E293B;
+
+      border-radius: 8px;
+
+      box-shadow:
+        0 4px 8px rgba(0,0,0,0.2);
+
+      width: 175px;
+
+      min-width: 175px;
+
+      cursor: pointer;
+
+      transition:
+        transform 0.2s,
+        background 0.5s ease,
+        box-shadow 0.2s ease;
+
+      position: relative;
+
+      flex: 0 0 175px;
+
+      overflow: hidden;
+    }
+
+
+    .injury-card:hover {
+
+      transform: translateY(-5px);
+
+      box-shadow:
+        0 8px 20px rgba(20,241,217,0.2);
+    }
+
+
+    /* =========================
+       CARD HEADER
+    ========================= */
+
+    .card-header {
+
+      padding: 12px 8px;
+
+      background-color: #334155;
+
+      color: white;
+
+      font-size: 1em;
+
+      text-align: center;
+
+      border-top-left-radius: 8px;
+
+      border-top-right-radius: 8px;
+
+      position: relative;
+
+      transition:
+        background 0.5s ease,
+        color 0.5s ease;
+    }
+
+
+    .injury-card:hover .card-header {
+
+      background-color: #14F1D9;
+
+      color: #0F172A;
+    }
+
+
+    /* =========================
+       ARROW
+    ========================= */
+
+    .arrow {
+
+      display: inline-block;
+
+      margin-left: 5px;
+
+      font-size: 12px;
+
+      transition:
+        transform 0.3s ease;
+    }
+
+
+    .injury-card:hover .arrow {
+
+      transform: rotate(180deg);
+    }
+
+
+    /* =========================
+       CARD IMAGE
+    ========================= */
+
+    .injury-card img {
+
+      display: block;
+
+      width: 45px;
+
+      height: 45px;
+
+      margin: 12px auto;
+
+      object-fit: contain;
+    }
+
+
+    /* =========================
+       CARD CONTENT
+    ========================= */
+
+    .card-content {
+
+      max-height: 0;
+
+      overflow: hidden;
+
+      transition:
+        max-height 0.5s ease,
+        opacity 0.5s ease,
+        padding 0.5s ease;
+
+      opacity: 0;
+
+      padding: 0 10px;
+    }
+
+
+    /* =========================
+       SHOW CONTENT ON HOVER
+    ========================= */
+
+    .injury-card:hover .card-content {
+
+      max-height: 1000px;
+
+      opacity: 1;
+
+      padding: 10px;
+    }
+
+
+    /* =========================
+       ADVICE HEADINGS
+    ========================= */
+
+    .card-content h3 {
+
+      color: #14F1D9;
+
+      margin-top: 15px;
+
+      margin-bottom: 8px;
+
+      font-size: 16px;
+
+      transition:
+        color 0.5s ease;
+    }
+
+
+    .card-content h3:first-child {
+
+      margin-top: 0;
+    }
+
+
+    /* =========================
+       ADVICE LIST
+    ========================= */
+
+    .card-content ul {
+
+      list-style-type: disc;
+
+      padding-left: 17px;
+    }
+
+
+    .card-content li {
+
+      color: #CBD5E1;
+
+      margin-bottom: 8px;
+
+      line-height: 1.45;
+
+      font-size: 13px;
+
+      transition:
+        color 0.5s ease;
+    }
+
+
+    /* =========================
+       ABOUT SPORT
+    ========================= */
+
+    .sport-info {
+
+      margin-top: 30px;
+
+      background-color: #1E293B;
+
+      padding: 20px;
+
+      border-radius: 8px;
+
+      transition:
+        background 0.5s ease,
+        color 0.5s ease;
+    }
+
+
+    .sport-info h2 {
+
+      color: #14F1D9;
+
+      margin-top: 0;
+
+      transition:
+        color 0.5s ease;
+    }
+
+
+    .sport-info p {
+
+      color: #CBD5E1;
+
+      line-height: 1.7;
+
+      transition:
+        color 0.5s ease;
+    }
+
+
+    /* =========================
+       BACK BUTTON
+    ========================= */
+
+    .back-button {
+
+      display: inline-block;
+
+      margin-top: 20px;
+
+      padding: 11px 20px;
+
+      background-color: #14F1D9;
+
+      color: #0F172A;
+
+      text-decoration: none;
+
+      border-radius: 8px;
+
+      font-weight: bold;
+
+      transition: 0.3s ease;
+    }
+
+
+    .back-button:hover {
+
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 0 15px rgba(20,241,217,0.4);
+    }
+
+
+    /* =====================================================
+       LIGHT MODE
+    ===================================================== */
+
+    body.light-mode {
+
+      background: #F5F7FA;
+
+      color: #222;
+    }
+
+
+    body.light-mode .sports-nav,
+    body.light-mode .mode-container {
+
+      background: #FFFFFF;
+    }
+
+
+    body.light-mode .sports-nav a {
+
+      background: #E5E7EB;
+
+      color: #222;
+    }
+
+
+    body.light-mode .sports-nav a:hover,
+    body.light-mode .sports-nav a.active {
+
+      background: #14F1D9;
+
+      color: #111827;
+    }
+
+
+    body.light-mode .mode-title {
+
+      color: #222;
+    }
+
+
+    body.light-mode h1 {
+
+      color: #007777;
+    }
+
+
+    body.light-mode .injury-card,
+    body.light-mode .sport-info {
+
+      background: #FFFFFF;
+
+      color: #222;
+    }
+
+
+    body.light-mode .card-header {
+
+      background: #E5E7EB;
+
+      color: #222;
+    }
+
+
+    body.light-mode .injury-card:hover .card-header {
+
+      background: #14F1D9;
+
+      color: #111827;
+    }
+
+
+    body.light-mode .card-content h3,
+    body.light-mode .sport-info h2 {
+
+      color: #007777;
+    }
+
+
+    body.light-mode .card-content li,
+    body.light-mode .sport-info p {
+
+      color: #555;
+    }
+
+
+    body.light-mode .back-button {
+
+      background: #14F1D9;
+
+      color: #111827;
+    }
+
+
+    /* =====================================================
+       RED MODE
+    ===================================================== */
+
+    body.red-mode {
+
+      background: #2B0A0A;
+
+      color: white;
+    }
+
+
+    body.red-mode .sports-nav,
+    body.red-mode .mode-container {
+
+      background: #3B0D0D;
+    }
+
+
+    body.red-mode .sports-nav a {
+
+      background: #5B1111;
+    }
+
+
+    body.red-mode .sports-nav a:hover,
+    body.red-mode .sports-nav a.active {
+
+      background: #EF4444;
+
+      color: white;
+    }
+
+
+    body.red-mode .injury-card,
+    body.red-mode .sport-info {
+
+      background: #451313;
+    }
+
+
+    body.red-mode .card-header {
+
+      background: #6B1A1A;
+    }
+
+
+    body.red-mode .injury-card:hover .card-header {
+
+      background: #EF4444;
+
+      color: white;
+    }
+
+
+    body.red-mode .card-content h3,
+    body.red-mode .sport-info h2 {
+
+      color: #FF6B6B;
+    }
+
+
+    body.red-mode .card-content li,
+    body.red-mode .sport-info p {
+
+      color: #FECACA;
+    }
+
+
+    body.red-mode .back-button {
+
+      background: #EF4444;
+
+      color: white;
+    }
+
+
+    /* =====================================================
+       GREEN MODE
+    ===================================================== */
+
+    body.green-mode {
+
+      background: #082C1A;
+
+      color: white;
+    }
+
+
+    body.green-mode .sports-nav,
+    body.green-mode .mode-container {
+
+      background: #0B3D26;
+    }
+
+
+    body.green-mode .sports-nav a {
+
+      background: #14532D;
+    }
+
+
+    body.green-mode .sports-nav a:hover,
+    body.green-mode .sports-nav a.active {
+
+      background: #22C55E;
+
+      color: #052E16;
+    }
+
+
+    body.green-mode .injury-card,
+    body.green-mode .sport-info {
+
+      background: #124B2C;
+    }
+
+
+    body.green-mode .card-header {
+
+      background: #166534;
+    }
+
+
+    body.green-mode .injury-card:hover .card-header {
+
+      background: #22C55E;
+
+      color: #052E16;
+    }
+
+
+    body.green-mode .card-content h3,
+    body.green-mode .sport-info h2 {
+
+      color: #4ADE80;
+    }
+
+
+    body.green-mode .card-content li,
+    body.green-mode .sport-info p {
+
+      color: #BBF7D0;
+    }
+
+
+    body.green-mode .back-button {
+
+      background: #22C55E;
+
+      color: #052E16;
+    }
+
+
+    /* =====================================================
+       HEALTH MODE
+    ===================================================== */
+
+    body.health-mode {
+
+      background:
+        radial-gradient(
+          circle at top,
+          #0E7490,
+          #082F49 45%,
+          #020617 100%
+        );
+
+      color: white;
+    }
+
+
+    body.health-mode .health-background {
+
+      display: block;
+    }
+
+
+    body.health-mode .sports-nav,
+    body.health-mode .mode-container {
+
+      background: rgba(8,47,73,0.90);
+    }
+
+
+    body.health-mode .sports-nav a {
+
+      background: rgba(14,116,144,0.80);
+
+      color: white;
+    }
+
+
+    body.health-mode .sports-nav a:hover,
+    body.health-mode .sports-nav a.active {
+
+      background: #38BDF8;
+
+      color: #082F49;
+    }
+
+
+    body.health-mode .injury-card,
+    body.health-mode .sport-info {
+
+      background: rgba(8,47,73,0.90);
+
+      backdrop-filter: blur(5px);
+    }
+
+
+    body.health-mode .card-header {
+
+      background: rgba(14,116,144,0.80);
+    }
+
+
+    body.health-mode .injury-card:hover .card-header {
+
+      background: #38BDF8;
+
+      color: #082F49;
+    }
+
+
+    body.health-mode .card-content h3,
+    body.health-mode .sport-info h2 {
+
+      color: #7DD3FC;
+    }
+
+
+    body.health-mode .card-content li,
+    body.health-mode .sport-info p {
+
+      color: #BAE6FD;
+    }
+
+
+    body.health-mode .back-button {
+
+      background: #38BDF8;
+
+      color: #082F49;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 700px) {
+
+      body {
+        margin: 12px;
+      }
+
+
+      .mode-container {
+
+        justify-content: flex-start;
+
+        overflow-x: auto;
+
+        flex-wrap: nowrap;
+      }
+
+
+      .mode-button {
+
+        white-space: nowrap;
+
+        padding: 9px 13px;
+
+        font-size: 13px;
+      }
+
+
+      .sports-nav {
+
+        justify-content: flex-start;
+
+        gap: 10px;
+
+        padding: 10px;
+      }
+
+
+      .sports-nav a {
+
+        padding: 9px 14px;
+
+        font-size: 13px;
+      }
+
+
+      .injury-cards {
+
+        justify-content: flex-start;
+
+        gap: 15px;
+      }
+
+
+      /* Smaller cards on mobile */
+
+      .injury-card {
+
+        width: 165px;
+
+        min-width: 165px;
+
+        flex: 0 0 165px;
+      }
+
+
+      .card-header {
+
+        font-size: 0.95em;
+
+        padding: 11px 6px;
+      }
+
+
+      .card-content {
+
+        padding-left: 8px;
+
+        padding-right: 8px;
+      }
+
+
+      .card-content li {
+
+        font-size: 12px;
+
+        line-height: 1.4;
+      }
+
+
+      h1 {
+
+        font-size: 26px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =========================
+       HEALTH MODE BACKGROUND
+  ========================= -->
+
+  <div class="health-background">
+
+    <div class="health-icon">❤️</div>
+    <div class="health-icon">⚕️</div>
+    <div class="health-icon">🩺</div>
+    <div class="health-icon">➕</div>
+    <div class="health-icon">❤️</div>
+    <div class="health-icon">🩹</div>
+    <div class="health-icon">⚕️</div>
+    <div class="health-icon">🩺</div>
+    <div class="health-icon">➕</div>
+    <div class="health-icon">🩹</div>
+
+  </div>
+
+
+
+  <!-- =========================
+       MODE SELECTOR
+  ========================= -->
+
+  <div class="mode-container">
+
+    <div class="mode-title">
+      🎨 Choose Your Background Mode
+    </div>
+
+
+    <button
+      class="mode-button dark-btn"
+      onclick="setMode('dark')">
+
+      🌙 Dark
+
+    </button>
+
+
+    <button
+      class="mode-button light-btn"
+      onclick="setMode('light')">
+
+      ☀️ Light
+
+    </button>
+
+
+    <button
+      class="mode-button red-btn"
+      onclick="setMode('red')">
+
+      ❤️ Red
+
+    </button>
+
+
+    <button
+      class="mode-button green-btn"
+      onclick="setMode('green')">
+
+      💚 Green
+
+    </button>
+
+
+    <button
+      class="mode-button health-btn"
+      onclick="setMode('health')">
+
+      🏥 Health
+
+    </button>
+
+  </div>
+
+
+
+  <!-- =========================
+       SPORTS NAVIGATION
+  ========================= -->
+
+  <nav class="sports-nav">
+
+    <a href="football.html" class="active">
+      Football
+    </a>
+
+    <a href="rugby.html">
+      Rugby
+    </a>
+
+    <a href="swimming.html">
+      Swimming
+    </a>
+
+    <a href="tennis.html">
+      Tennis
+    </a>
+
+    <a href="volleyball.html">
+      Volleyball
+    </a>
+
+    <a href="handball.html">
+      Handball
+    </a>
+
+  </nav>
+
+
+
+  <!-- =========================
+       TITLE
+  ========================= -->
+
+  <h1>
+    Football Injury Prevention & Recovery
+  </h1>
+
+
+
+  <!-- =========================
+       INJURY CARDS
+  ========================= -->
+
+  <div class="injury-cards">
+
+
+    <!-- FRACTURES -->
+
+    <div class="injury-card">
+
+      <div class="card-header">
+
+        Fractures
+
+        <span class="arrow">▼</span>
+
+      </div>
+
+      <img
+        src="go1.png"
+        alt="Fractures Icon"
+      >
+
+
+      <div class="card-content">
+
+        <h3>Causes:</h3>
+
+        <ul>
+
+          <li>
+            Impact from tackles or collisions
+          </li>
+
+          <li>
+            Falling awkwardly onto the ground
+          </li>
+
+          <li>
+            Being struck by equipment or objects
+          </li>
+
+          <li>
+            Sudden twisting or bending of bones
+          </li>
+
+          <li>
+            Overuse or stress fractures from repetitive impact
+          </li>
+
+        </ul>
+
+
+        <h3>Preventions:</h3>
+
+        <ul>
+
+          <li>
+            Wear appropriate protective gear
+          </li>
+
+          <li>
+            Strengthen bones through proper nutrition and weight training
+          </li>
+
+          <li>
+            Use correct techniques during tackles and falls
+          </li>
+
+          <li>
+            Ensure playing surfaces are even and safe
+          </li>
+
+          <li>
+            Avoid overtraining and allow adequate rest
+          </li>
+
+        </ul>
+
+
+        <h3>Recovery Methods:</h3>
+
+        <ul>
+
+          <li>
+            Immobilization with casts or splints
+          </li>
+
+          <li>
+            Rest and avoiding weight-bearing activities
+          </li>
+
+          <li>
+            Ice therapy to reduce swelling
+          </li>
+
+          <li>
+            Physiotherapy to regain strength and mobility
+          </li>
+
+          <li>
+            Surgical intervention if the fracture is severe
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- DISLOCATIONS -->
+
+    <div class="injury-card">
+
+      <div class="card-header">
+
+        Dislocations
+
+        <span class="arrow">▼</span>
+
+      </div>
+
+      <img
+        src="go1.png"
+        alt="Dislocations Icon"
+      >
+
+
+      <div class="card-content">
+
+        <h3>Causes:</h3>
+
+        <ul>
+
+          <li>
+            Sudden impact or collision during play
+          </li>
+
+          <li>
+            Falling on an outstretched arm or hand
+          </li>
+
+          <li>
+            Twisting injuries during rapid movements
+          </li>
+
+          <li>
+            Forceful contact with another player
+          </li>
+
+          <li>
+            Overextension of joints beyond their normal range
+          </li>
+
+        </ul>
+
+
+        <h3>Preventions:</h3>
+
+        <ul>
+
+          <li>
+            Strengthen muscles around vulnerable joints
+          </li>
+
+          <li>
+            Use protective equipment properly
+          </li>
+
+          <li>
+            Practice proper falling techniques
+          </li>
+
+          <li>
+            Improve joint stability through training
+          </li>
+
+          <li>
+            Warm-up thoroughly before activity
+          </li>
+
+        </ul>
+
+
+        <h3>Recovery Methods:</h3>
+
+        <ul>
+
+          <li>
+            Immediate immobilization and medical reduction
+          </li>
+
+          <li>
+            Rest and ice to minimize swelling
+          </li>
+
+          <li>
+            Pain management with medication
+          </li>
+
+          <li>
+            Physiotherapy for joint stability and strength
+          </li>
+
+          <li>
+            Gradual return to activity with supervised exercises
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- STRAINS -->
+
+    <div class="injury-card">
+
+      <div class="card-header">
+
+        Strains
+
+        <span class="arrow">▼</span>
+
+      </div>
+
+      <img
+        src="go1.png"
+        alt="Strains Icon"
+      >
+
+
+      <div class="card-content">
+
+        <h3>Causes:</h3>
+
+        <ul>
+
+          <li>
+            Sudden acceleration or deceleration movements
+          </li>
+
+          <li>
+            Overstretching during intense activity
+          </li>
+
+          <li>
+            Poor conditioning or fatigue
+          </li>
+
+          <li>
+            Lack of warm-up before activity
+          </li>
+
+          <li>
+            Repetitive stress on muscles
+          </li>
+
+        </ul>
+
+
+        <h3>Preventions:</h3>
+
+        <ul>
+
+          <li>
+            Warm-up and stretch thoroughly before play
+          </li>
+
+          <li>
+            Strengthen muscles through conditioning exercises
+          </li>
+
+          <li>
+            Maintain good flexibility
+          </li>
+
+          <li>
+            Avoid overexerting muscles during play
+          </li>
+
+          <li>
+            Incorporate rest days into training
+          </li>
+
+        </ul>
+
+
+        <h3>Recovery Methods:</h3>
+
+        <ul>
+
+          <li>
+            Rest and avoid strenuous activity
+          </li>
+
+          <li>
+            Ice application to reduce pain and swelling
+          </li>
+
+          <li>
+            Compression bandages for support
+          </li>
+
+          <li>
+            Elevation of the injured limb
+          </li>
+
+          <li>
+            Physiotherapy for muscle recovery and flexibility
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- SPRAINS -->
+
+    <div class="injury-card">
+
+      <div class="card-header">
+
+        Sprains
+
+        <span class="arrow">▼</span>
+
+      </div>
+
+      <img
+        src="go1.png"
+        alt="Sprains Icon"
+      >
+
+
+      <div class="card-content">
+
+        <h3>Causes:</h3>
+
+        <ul>
+
+          <li>
+            Twisting or rolling a joint unexpectedly
+          </li>
+
+          <li>
+            Collision or impact during tackles
+          </li>
+
+          <li>
+            Landing awkwardly from jumps
+          </li>
+
+          <li>
+            Rapid direction changes
+          </li>
+
+          <li>
+            Uneven or slippery playing surfaces
+          </li>
+
+        </ul>
+
+
+        <h3>Preventions:</h3>
+
+        <ul>
+
+          <li>
+            Strengthen muscles around joints
+          </li>
+
+          <li>
+            Use proper footwear for grip and support
+          </li>
+
+          <li>
+            Warm-up and stretch before activity
+          </li>
+
+          <li>
+            Avoid sudden, untrained movements
+          </li>
+
+          <li>
+            Use supportive taping or braces if prone to injury
+          </li>
+
+        </ul>
+
+
+        <h3>Recovery Methods:</h3>
+
+        <ul>
+
+          <li>
+            Rest and immobilize the joint
+          </li>
+
+          <li>
+            Ice the area to reduce swelling
+          </li>
+
+          <li>
+            Compression with bandages or braces
+          </li>
+
+          <li>
+            Elevate the injured joint
+          </li>
+
+          <li>
+            Physiotherapy to regain strength and stability
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =========================
+       ABOUT SPORT
+  ========================= -->
+
+  <section class="sport-info">
+
+    <h2>
+      About Sport
+    </h2>
+
+    <p>
+
+      Football, also known as soccer in some countries,
+      is a widely popular team sport played with a spherical
+      ball. Two teams of eleven players compete to score goals
+      by kicking the ball into the opposing team's net. The game
+      is played on a rectangular field with goalposts at each end,
+      and it emphasizes teamwork, strategy, agility, and skill.
+      Football is enjoyed worldwide and is the most popular sport
+      in many countries, with major events like the FIFA World Cup
+      drawing millions of fans.
+
+    </p>
+
+  </section>
+
+
+
+  <!-- =========================
+       BACK TO HOME
+  ========================= -->
+
+  <a
+    href="index.html"
+    class="back-button">
+
+    Back to Home
+
+  </a>
+
+
+
+  <!-- =========================
+       MODE JAVASCRIPT
+  ========================= -->
+
+  <script>
+
+    function setMode(mode) {
+
+      /* Remove all previous modes */
+
+      document.body.classList.remove(
+        "light-mode",
+        "red-mode",
+        "green-mode",
+        "health-mode"
+      );
+
+
+      /* Light Mode */
+
+      if (mode === "light") {
+
+        document.body.classList.add(
+          "light-mode"
+        );
+
+      }
+
+
+      /* Red Mode */
+
+      else if (mode === "red") {
+
+        document.body.classList.add(
+          "red-mode"
+        );
+
+      }
+
+
+      /* Green Mode */
+
+      else if (mode === "green") {
+
+        document.body.classList.add(
+          "green-mode"
+        );
+
+      }
+
+
+      /* Health Mode */
+
+      else if (mode === "health") {
+
+        document.body.classList.add(
+          "health-mode"
+        );
+
+      }
+
+
+      /* Save selected mode */
+
+      localStorage.setItem(
+        "physioColorMode",
+        mode
+      );
+
+    }
+
+
+    /* =========================
+       LOAD SAVED MODE
+    ========================= */
+
+    window.addEventListener(
+      "DOMContentLoaded",
+      function() {
+
+        const savedMode =
+          localStorage.getItem(
+            "physioColorMode"
+          );
+
+
+        if (savedMode) {
+
+          setMode(savedMode);
+
+        }
+
+        else {
+
+          setMode("dark");
+
+        }
+
+      }
+    );
+
+  </script>
+
+
+</body>
+
+</html>
